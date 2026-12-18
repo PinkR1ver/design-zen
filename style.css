@@ -1,5 +1,5 @@
 :root {
-  --ink:#222e27;
+  --ink:#22241f;
   --moss:#365446;
   --red:#a53722;
   --line:#c4c9bb;
@@ -7,7 +7,7 @@
 }
 * { box-sizing:border-box }
 [hidden], .symbols { display:none!important }
-body { margin:0 auto; width:min(88%,1240px); background:#faf9f3; color:var(--ink); font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif }
+body { margin:0 auto; width:min(87%,960px); background:#fff; color:var(--ink); font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif }
 h1,h2,h3,p { margin:0 }
 a { color:var(--moss); text-underline-offset:.28em }
 a:hover { color:var(--red) }
@@ -21,30 +21,37 @@ button:disabled { opacity:.36; cursor:default }
 [tabindex="-1"]:focus { outline:none }
 .skip { position:absolute; z-index:4; transform:translateY(-110%); background:#fff; padding:10px }
 .skip:focus { transform:none }
-header,footer,.brand,.tools,.actions,.feedback,.demo,.searchbar,.searchbar label { display:flex; align-items:center }
-header,footer { justify-content:space-between }
-header { gap:2vw; padding:42px 0 35px; border-bottom:1px solid #7f8d80 }
-.brand { display:grid; grid-template-columns:auto auto; gap:6px 17px }
-h1 { font:normal clamp(56px,6.1vw,92px)/1 var(--serif); letter-spacing:-.05em }
-.brand img { align-self:start; margin-top:12px; transform:rotate(3deg) }
-.brand p { font:600 15px/1.5 var(--serif); letter-spacing:.52em; color:var(--moss); margin-left:4px }
-.hills { width:38%; margin-right:auto; align-self:end; margin-bottom:-4px }
-.tools { align-self:flex-start; gap:26px; position:relative; color:var(--moss); font-size:14px }
-#animation span { font-size:12px; border:1px solid; border-radius:3px; line-height:1.4; padding:0 3px }
-nav { position:absolute; right:0; top:100%; background:#fffef9; border:1px solid var(--line); box-shadow:0 8px 24px #243a2c12; padding:8px 18px; z-index:3; width:max-content }
-nav a { display:block; text-decoration:none; padding:12px 0 }
-nav a+a { border-top:1px solid var(--line) }
-article { display:grid; grid-template-columns:39% 57%; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding:38px 0 }
-.intro { padding-left:clamp(44px,4.4vw,70px); position:relative }
-.category { white-space:nowrap; position:absolute; left:0; top:4px; writing-mode:vertical-rl; letter-spacing:.26em; font:600 14px/1.65 var(--serif); color:var(--moss) }
-.category span { color:var(--red); margin-bottom:14px; border:1px solid; padding:6px 0 3px; border-radius:2px }
-h2 { font:600 clamp(29px,3vw,44px)/1.38 var(--serif); letter-spacing:.026em; text-wrap:balance }
-.lead { max-width:21em; margin:21px 0 28px; color:#48564d; line-height:2; letter-spacing:.04em }
-.read,.back { display:inline-flex; align-items:center; gap:23px; text-decoration:none; min-height:44px; font-size:15px; font-weight:500; letter-spacing:.08em }
-.read { border-bottom:1px solid; padding:0 1px }
-.read .icon { width:24px; height:24px; stroke-width:1.3 }
-body:not(.still) .read .icon { transition:transform .22s }
-.read:hover .icon { transform:translateX(4px) }
+html { overflow-anchor:none }
+main :focus { scroll-margin-top:76px }
+header,.actions,.feedback,.demo,.searchbar,.searchbar label,nav,.back,.catalogue a { display:flex; align-items:center }
+header { justify-content:space-between; padding-top:clamp(22px,5vh,60px) }
+header h1 { font:normal 28px/1.1 Georgia,"Times New Roman",serif; letter-spacing:-1.2px }
+nav { gap:2px; color:#a4a49c; font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif }
+nav a { display:grid; place-items:center; min-width:44px; height:44px; text-decoration:none; color:#676962 }
+nav a[aria-current=true] { font-weight:600; color:var(--ink) }
+nav a:hover,.catalogue a:hover { color:var(--red) }
+.verse { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:clamp(58px,11vh,134px) 0 clamp(72px,13vh,156px) }
+.lines { font:normal clamp(23px,3.5vw,33px)/1.95 "Songti SC","Noto Serif CJK SC",SimSun,serif; letter-spacing:.045em }
+.lines:lang(en) { font:normal clamp(21px,3.48vw,35px)/1.78 Georgia,"Times New Roman",serif; letter-spacing:-.025em }
+.lines p+p { margin-top:.95em }
+.art { width:36%; max-width:302px; overflow:visible; transform:translateY(14px) }
+.catalogue { padding-bottom:42px }
+.catalogue h2 { font:400 13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; letter-spacing:.2em; color:#62665e; margin-bottom:13px }
+.catalogue h2:lang(en) { letter-spacing:.04em }
+.catalogue a { min-height:66px; padding:12px 0; gap:20px; text-decoration:none; color:inherit; border-top:1px solid #dfded6; line-height:1.55 }
+.catalogue i { color:#66685f; font:italic 16px Georgia,serif }
+.catalogue .icon { margin-left:auto; flex:none; stroke-width:1.3 }
+.detail { width:min(90%,1200px) }
+.detail main { padding-top:69px }
+.detail header { position:fixed; width:inherit; top:0; z-index:2; background:white; border-bottom:1px solid #dfded6; padding:12px 0; gap:24px; font-size:14px }
+.back { margin-right:auto; min-height:44px; gap:8px; text-decoration:none }
+#animation { color:var(--moss) }
+#animation small { font-size:12px; border:1px solid; border-radius:3px; line-height:1.4; padding:0 3px }
+article { display:grid; grid-template-columns:37% 59%; justify-content:space-between; align-items:center; padding:54px 0 }
+.category { font-size:14px; letter-spacing:.08em; color:var(--moss); margin-bottom:12px }
+.category span:first-child { font:italic 16px Georgia,serif; color:var(--red); margin-right:14px }
+article h1 { font:600 clamp(29px,3vw,44px)/1.28 var(--serif); text-wrap:balance }
+.lead { max-width:25em; margin-top:21px; color:#48564d; line-height:1.95 }
 .demo { position:relative; justify-content:center; min-height:360px; padding:28px 0 46px; border-radius:3px; container-type:inline-size }
 .hint { position:absolute; bottom:12px; font-size:12px; letter-spacing:.12em; color:#405746; background:inherit; background-image:none }
 .reading { background:#e5e9dd url(current.svg) center / 100% 100% }
@@ -63,8 +70,8 @@ input::placeholder { color:#576454 }
 .scroll > div { padding:18px 12px 17px 0 }
 .scroll > div+div { border-top:1px dashed #ccd1c7 }
 .scroll > div:last-child { min-height:100% }
-.scroll h3 { font:600 19px/1.65 var(--serif); margin-bottom:6px }
-.scroll h3::before { content:'问'; color:var(--red); font-size:15px; margin-right:10px }
+.scroll h2 { font:600 19px/1.65 var(--serif); margin-bottom:6px }
+.scroll h2::before { content:'问'; color:var(--red); font-size:15px; margin-right:10px }
 .scroll p { color:#4e5a51; font-size:14px; line-height:1.95; letter-spacing:.025em }
 mark { color:#742714; background:#f7d5ad }
 #ruler { margin-left:2%; display:grid; width:12%; color:#425b48 }
@@ -73,6 +80,8 @@ mark { color:#742714; background:#f7d5ad }
 #ruler button[aria-current=true]:enabled { font-weight:bold; color:var(--red) }
 #ruler button[aria-current=true]:enabled::before { width:50%; border-top-width:2px }
 .pond { background:#e1eae5 url(pond.svg) center / 100% auto no-repeat }
+.pond { padding-block:46px 28px }
+#disclaimer { top:12px; bottom:auto }
 .question { width:54%; min-height:264px; display:grid; align-content:center; text-align:center; padding:24px 12px 10px; transform:rotate(-1.25deg); box-shadow:5px 5px 0 -1px #fffdf5, 6px 6px 0 #c8cec1,0 11px 19px #17352813 }
 #number { font-size:13px; color:var(--moss); letter-spacing:.15em }
 #prompt { white-space:pre-line; font:600 clamp(22px,4cqi,28px)/1.55 var(--serif); margin:15px 0 20px }
@@ -90,61 +99,60 @@ mark { color:#742714; background:#f7d5ad }
 [data-state=recording] .dot { border-radius:1px }
 [data-state=recording] :focus-visible { outline-color:#fdf2bf }
 body:not(.still) .question { transition:background-color .24s, color .24s }
-.back,.notes,.detail .read { display:none }
-.detail .back { display:inline-flex; margin:14px 0; gap:8px }
-.detail article { padding-top:5px }
-.detail .notes { display:block; grid-column:1/-1; width:min(100%, 42em); margin:36px auto 12px; font-size:17px; line-height:2; letter-spacing:.03em }
-.notes h3 { font:600 27px/1.6 var(--serif); margin:1.5em 0 .45em; color:var(--moss) }
+
+.notes { grid-column:1/-1; width:min(100%, 40em); margin:36px auto 12px; font-size:17px; line-height:2; letter-spacing:.03em }
+.notes:lang(en) { line-height:1.8; letter-spacing:normal }
+.notes h2 { font:600 27px/1.6 var(--serif); margin:1.5em 0 .45em; color:var(--moss) }
 .notes p+p,.notes li+li { margin-top:.8em }
 .notes ol { padding-left:1.4em }
+.notes strong:lang(en) { display:block }
 .notes li::marker { color:var(--red); font:20px var(--serif) }
 .notes .source { font-size:14px; border-top:1px solid var(--line); padding-top:24px; margin-top:36px; color:#4f5e54 }
-footer { padding:26px 0 35px; color:#526451; font-size:14px }
-footer span { font:22px var(--serif) }
-footer a { text-decoration:none; padding:10px 0 }
+.scroll h2:lang(en)::before { content:'Q' }
+.scroll p:lang(en),.hint:lang(en),.paper-title:lang(en) { letter-spacing:normal }
+.hint { text-align:center; padding:0 3px }
+#prompt:lang(en) { font-size:clamp(19px,3.8cqi,26px); text-wrap:balance; line-height:1.38 }
+.question:lang(en) { width:max(56%,320px) }
+.actions { flex-wrap:wrap }
 @container (max-width:580px) {
   .paper-title { display:none }
   .paper { width:79%; padding:0 15px }
   .searchbar label { width:auto; flex:1 }
-  .question { width:62% }
+  .question { width:65% }
 }
-@media (max-width:1020px) {
-  body { width:92% }
-  .tools { gap:16px }
-  header { gap:10px }
-  .hills { width:32% }
-  .intro { padding-left:38px }
-  .lead { font-size:15px }
-  article { grid-template-columns:39% 59% }
+@container (max-width:390px) {
+  .question:lang(en) { width:min(90%,282px) }
+  .actions { gap:12px }
+  #start { padding:0 12px }
+  #number { letter-spacing:.08em }
 }
-@media (max-width:820px) {
-  body { width:min(92%,660px) }
-  header { position:relative; padding:26px 0 22px }
-  .hills { position:absolute; right:0; bottom:18px; width:40%; z-index:-1 }
-  .brand { column-gap:10px }
-  .brand img { width:26px; height:26px; margin-top:7px }
-  h1 { font-size:clamp(36px,8vw,52px) }
-  .brand p { font-size:13px; letter-spacing:.38em }
+@media (max-width:860px) {
+  .detail { width:min(92%,660px) }
   article { grid-template-columns:100%; gap:21px; padding:28px 0 }
-  h2 { font-size:clamp(26px,6.6vw,36px) }
-  .lead { margin:10px 0 6px; max-width:32em; line-height:1.85 }
-  .category { font-size:13px }
-  .read { gap:14px; font-size:14px }
-  .detail .intro { min-height:130px }
-  .detail .notes { margin:0; font-size:16px }
-  .notes h3 { font-size:24px; margin-top:1em }
+  article h1 { font-size:clamp(26px,6.6vw,36px) }
+  .lead { margin:10px 0 6px; max-width:34em; line-height:1.8 }
+  .category { margin-bottom:7px }
+  .notes { margin:0; font-size:16px }
+  .notes h2 { font-size:24px; margin-top:1em }
 }
-@media (max-width:540px) {
-  .tools { font-size:13px; gap:14px; margin-top:-6px }
-  .tools button { gap:4px }
-  .tools .icon { width:17px }
-  .brand img { width:21px; height:21px; margin-top:4px }
-  .brand p { margin:3px 0 0 2px; font-size:12px }
-  .hills { bottom:14px }
+@media (max-width:610px) {
+  header h1 { font-size:24px }
+  header { padding-top:21px }
+  .verse { display:block; margin:clamp(42px,7.5vh,78px) 0 34px }
+  .lines { font-size:clamp(17px,5.4vw,26px) }
+  .lines:lang(en) { font-size:clamp(17px,5.55vw,27px) }
+  .art { width:44%; max-width:185px; display:block; margin:12px 1% 0 auto; transform:none }
+  .catalogue a { min-height:56px; gap:12px; font-size:15px }
+  .catalogue h2 { font-size:12px }
+  .detail main { padding-top:59px }
+  .detail header { font-size:13px; gap:12px; padding:7px 0 }
+  .detail nav { gap:0 }
+  #animation,.back { gap:5px }
+  #animation .icon { display:none }
   .demo { min-height:328px; padding:18px 0 41px }
   .paper { width:80%; padding:0 10px }
   .scroll { height:210px }
-  .scroll h3 { font-size:17px }
+  .scroll h2 { font-size:17px }
   .scroll p { line-height:1.8 }
   .scroll > div { padding:12px 2px 12px 0 }
   .searchbar { min-height:51px }
@@ -158,17 +166,16 @@ footer a { text-decoration:none; padding:10px 0 }
   .question { width:clamp(220px,68%,288px); min-height:234px; padding:20px 6px 5px }
   .actions { gap:14px }
   #start { padding:0 12px }
-  .pond { background-size:100% auto }
+  .pond { padding-block:41px 18px }
 }
 @media (max-width:370px) {
   #ruler button { width:44px }
-  .tools .icon { display:none }
-  .brand { gap:4px 6px }
-  h1 { font-size:32px }
-  h2 { font-size:24px }
+  article h1 { font-size:24px }
   .searchbar label .icon { display:none }
   .searchbar button { min-width:31px }
   #prompt { font-size:20px }
+  .actions { font-size:13px; gap:10px }
+  .hint { font-size:11px }
 }
 @media (forced-colors:active) {
   .dot { border:2px solid }
