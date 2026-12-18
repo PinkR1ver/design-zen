@@ -3,129 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Design Zen 交互设计手记。动手试试长对话里的刻度导航，或带着一道问题进入模拟录音。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Design Zen · 交互设计手记</title>
+  <title>Design Zen</title>
   <link rel="icon" href="seal.svg">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="zen.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="module" src="zen.js?v=3"></script>
 </head>
 <body>
-  <a class="skip" href="#content" data-en="Skip to content">跳至内容</a>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
-    <symbol id="motion" viewBox="0 0 24 24"><path d="M2 8c4-10 10 10 17 0M2 13c4-10 10 10 20-1M4 18c4-9 10 9 17-1"/></symbol>
-    <symbol id="loupe" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
-    <symbol id="next" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="cycle" viewBox="0 0 24 24"><path d="M3.5 10a8.6 8.6 0 0 1 15-4l2 3m0-6v6H15m5.5 5a8.6 8.6 0 0 1-15 4l-2-3m0 6v-6H9"/></symbol>
-  </svg>
-
+  <a class="skip" href="#content">跳至内容</a>
   <header>
     <h1 lang="en">Design <i>Zen</i></h1>
-    <a href="./" class="back" hidden><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span data-en="All notes">返回目录</span></a>
-    <button id="animation" hidden aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#motion"/></svg><span data-en="Motion">动效</span><small aria-hidden="true">开</small></button>
+    <a class="back" href="./" hidden></a>
     <nav aria-label="语言">
-      <a href="?lang=zh" lang="zh-CN" hreflang="zh" aria-current="true">中文</a>
+      <a lang="zh-CN" href="?lang=zh" hreflang="zh">中文</a>
       <span aria-hidden="true">/</span>
-      <a href="?lang=en" lang="en" hreflang="en" aria-label="English">EN</a>
+      <a lang="en" href="?lang=en" hreflang="en" aria-label="EN · English">EN</a>
     </nav>
   </header>
-  <main id="content" tabindex="-1">
-    <div id="home">
-      <div class="verse">
-        <div class="lines">
-          <p><span data-en="Skip a step.">操作可以少一步。</span><br><span data-en="Never skip a response.">回应不能少一次。</span></p>
-          <p><span data-en="Leave a way back.">走远了，找得到来处。</span><br><span data-en="Change the view. Keep the thread.">换了画面，接得上思路。</span></p>
-        </div>
-        <svg class="art" viewBox="0 0 260 214" fill="none" stroke="#22241f" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M19 176q22-1 39 .3m9-.2 14-.6m48-4c15-3 33-2 41-10 5-6-13-14-28-7-19 11 11 27 42 17 29-9 37-33 29-50-14-31-59-27-63-60-2-22 22-39 39-41" stroke-width="1.6"/>
-        <path d="M85 110c-14 0-18 11-13 20 2 4 9 6 13 4 6-2 6-7 5-11l3-1-4-3c0-5-1-8-4-9Z"/>
-        <path fill="#22241f" d="M89 117c-7 0-9 4-10 8-4-3-7 1-3 5l-2 2c-10-9-3-24 8-23 4-3 10 1 11 4 0 3-1 4-4 4Z"/>
-        <path d="M86 121h.2m-11 12c-7 3-11 13-14 23l20 1 3-12m-12 12-9 13-8 3m23-16 13 15h8m-19-32 13 3 11-8m-27 10 17 3 13-10m-3-3c1-4 5-5 6-2l-3 5"/>
-        <path d="M109 133c14-17 17-30 25-25 7 5-7 10-7 2 0-14 47-29 62-90" stroke-width="1.45"/>
-        <path d="m189 20 32-13-10 23-20-5-5 5 3-10Zm0 0 32-13-30 18"/>
-        <path d="M189 20 221 7l-30 18Z" fill="#ad432a" stroke="#ad432a" stroke-width="1"/>
-        <path d="m209 4 3-3m18 12 6-2m-13 13 4 3" stroke-width="1.6"/>
-        </svg>
-      </div>
-      <section class="catalogue">
-        <h2 data-en="Design language in practice">设计语言案例</h2>
-        <a href="#scrollbar"><i>01</i><span data-en="A scrollbar for long conversations">滚动条，长对话里的路标</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="#dad-bean"><i>02</i><span data-en="Keeping the question in sight while recording">录音时，问题留在眼前</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </section>
-    </div>
-    <article hidden data-slug="scrollbar">
-      <div class="intro">
-        <p class="category"><span>01</span><span data-en="Conversation navigation">对话导航</span></p>
-        <h1 tabindex="-1" data-en="Six details that make a scrollbar useful">滚动条的六个细节</h1>
-        <p class="lead" data-en="How do you find your way back through a long conversation when all you remember is a single word, or that it was the third question you asked?">在一段很长的对话里，记得一个词，或只记得是第三次提问，怎样找回那一段？</p>
-      </div>
-      <section class="demo reading" aria-label="对话定位演示">
-        <div class="paper">
-          <div class="searchbar">
-            <span class="paper-title" data-en="On the trail">山行问答</span>
-            <label><svg class="icon" aria-hidden="true"><use href="#loupe"/></svg><input id="search" type="search" aria-label="搜索对话" placeholder="试搜「雨」" maxlength="60" autocomplete="off" spellcheck="false"></label>
-            <span class="count" role="status"></span>
-            <button class="prev" aria-label="上一轮" title="上一轮"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
-            <button class="next" aria-label="下一轮" title="下一轮"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
-          </div>
-          <div class="scroll" role="region" aria-label="山行问答，可滚动阅读" tabindex="0"></div>
-        </div>
-        <div id="ruler" role="group" aria-label="点刻度定位"></div>
-        <span class="hint" data-en="Scroll to read · Tap a number to jump">滚动阅读　·　点刻度跳转</span>
-      </section>
-      <div class="notes">
-        <h2 data-en="A scrollbar as a table of contents">把滚动条当作目录</h2>
-        <p data-en="The scroll thumb shows where you are. It rarely tells you where to stop next. Try searching for “rain” above. The numbers on the right show which exchanges contain it. Clear the search to bring back all six questions.">滑块告诉人读到了哪里，却很少告诉人下一次该停在哪里。试着在上面搜「雨」。命中的轮次会留在右侧，清空后，六个刻度又各自对应一次提问。</p>
-        <p data-en="The numbers sit apart from the native scrollbar so you can scroll without tapping one by accident. Each question and answer gets one stop, however often “rain” appears in it. The trade-off is that the spacing no longer tells you how long each answer is.">这里把刻度和原生滚动条分开，手指可以放心滚动。每一轮只占一个刻度，即使同一段里有好几个「雨」，也只停一次。代价是刻度的间距不再表示文章长度。</p>
-        <h2 data-en="Six design decisions">六处取舍</h2>
-        <ol>
-          <li><strong data-en="Visibility">显隐</strong> <span data-en="In a narrow sidebar, widen the thumb on approach when the device supports hover. Keep it easy to grab and respect the system setting to always show scrollbars.">窄侧栏里，允许时靠近才加宽滑块。留足抓取空间，并尊重系统常显偏好。</span></li>
-          <li><strong data-en="Length">长度</strong> <span data-en="If a short menu overflows by just one line, keep the native proportions. A cap on thumb length can make the remaining list seem longer.">短菜单只多一行时，先保留原生比例。限制长度会让人高估还剩多少内容。</span></li>
-          <li><strong data-en="Bottom alignment">吸底</strong> <span data-en="Keep the horizontal scrollbar at the bottom of the viewport so people can move across a wide table before reaching the end. Leave room for the last row.">宽表格还没读到底也要能横移。让横条贴在视口底部，最后一行留出空位。</span></li>
-          <li><strong data-en="Search markers">搜索标记</strong> <span data-en="Show where matches fall. When they cluster together, let readers step through them in order.">搜词后标出命中分布。结果挤在一起时，给出按顺序逐个查看的入口。</span></li>
-          <li><strong data-en="Question markers">提问刻度</strong> <span data-en="Anchor each marker to the question itself. As the answer grows, the marker still leads to the same question.">用问题本身定位。回答继续变长，刻度仍指向原来那次提问。</span></li>
-          <li><strong data-en="Position labels">位置气泡</strong> <span data-en="When someone drags through several days of history, show the date beside the thumb. Skip the label if the grouping keeps changing.">拖动跨天的历史列表时，在旁边显示当前日期。分组不稳定时就省去它。</span></li>
-        </ol>
-        <h2 data-en="When are markers worth adding?">什么时候值得加刻度？</h2>
-        <p data-en="Built-in find works well for short chats. For a longer test, vary the length of the replies and repeat a keyword several times. Ask people to find a particular line, first by keyword and then by question number. Compare the time and wrong turns with ordinary scrolling. Repeat with a keyboard and a touchscreen.">短对话保留原生查找就够了。拿一段长短不一、反复出现同一个词的对话，分别让人按关键词和顺序找回原句。与普通滚动比较定位时间、跳错次数，再用键盘和触屏各试一次。</p>
-        <p class="source"><span data-en="Original post on Xiaohongshu by">外部参考　小红书原帖作者</span> <span lang="zh-CN">枯白啃设计</span><br>
-          <a href="https://www.xiaohongshu.com/explore/6b22c7870000000029011468" rel="noreferrer" data-en="Six ways to make a bulky scrollbar easier to use ↗">《滚动条又占地方又不好用？6 个喂饭技巧》↗</a><br>
-          <span data-en="Adapted from the text of the post. We wrote the trail conversation to demonstrate search and question markers. If the link fails, search Xiaohongshu by author and title.">依据原帖文字整理。山行问答是本站自拟的交互示例，演示其中的搜索与提问刻度。若原帖无法直达，可在小红书按作者和标题查找。</span></p>
-      </div>
-    </article>
-    <article hidden data-slug="dad-bean">
-      <div class="intro">
-        <p class="category"><span>02</span><span data-en="State transitions">状态过渡</span></p>
-        <h1 tabindex="-1" data-en="From a question card to recording">从提问卡到录音</h1>
-        <p class="lead" data-en="In Dad&amp;Bean, a parent can press record and keep reading the question aloud. Try a simulated recording below.">Dad&amp;Bean 里的亲子问答。按下模拟录音键，问题还留在眼前，家长可以边看边问。</p>
-      </div>
-      <section class="demo pond" aria-label="亲子提问卡模拟演示">
-        <div class="question">
-          <span id="number"></span>
-          <p id="prompt" aria-live="polite"></p>
-          <div class="actions">
-            <button id="start" aria-describedby="disclaimer"><span class="dot"></span><span>开始录音</span></button>
-            <button id="change"><svg class="icon" aria-hidden="true"><use href="#cycle"/></svg><span>换一题</span></button>
-          </div>
-          <div class="feedback"><span role="status" id="status"></span><time hidden>00:00</time></div>
-        </div>
-        <span class="hint" id="disclaimer" data-en="Simulated recording · No microphone access">模拟录音　·　不调用麦克风</span>
-      </section>
-      <div class="notes">
-        <h2 data-en="Keep the reader’s place">让眼睛停在原来的地方</h2>
-        <p data-en="A parent has just picked a question. The child is ready to speak. If recording opens a new screen, the parent might have to go back to check the wording. Keep the question in place and change only the controls below it, so the parent can finish reading.">家长刚选好问题，孩子已经准备开口。此时切去独立录音页，家长可能还得退回去看一眼题目。把题面留在原位，只替换下面的操作，就能接着读完。</p>
-        <p data-en="The number and wording change together. Once recording starts, the question stays put and the same button becomes Stop. Even in a long silence, the status and timer show that recording continues. This simulation never captures or saves audio.">换题时，题号和文字一起变。开始后锁住题目，把同一个按键换成停止。即使说话停了一会儿，状态文字和计时也能告诉人录音还在继续。这里仅模拟状态，不采集或保存音频。</p>
-        <h2 data-en="How much context should stay visible?">需要保留多少上下文？</h2>
-        <p data-en="A one-sentence prompt fits on a card. For a long interview, keep an outline handy. For a voice memo, you can skip the card. With a real microphone, show a preparation state and start the timer only once audio is coming in. Flag interruptions clearly and ask before discarding a recording.">一句话能读完的提问适合留在卡片上。长访谈更需要随时可看的提纲，自由录音则可以省去题卡。真正接入麦克风时，先显示准备状态，等采集成功才开始计时。中断要明确提示，丢弃前要确认。</p>
-        <h2 data-en="How would you test it?">怎样验证？</h2>
-        <p data-en="Ask parents to cycle through three questions, choose one, read it aloud, pause for a few seconds and then stop. Compare with a separate recording screen. Count how often they go back to check the question or mistakenly think recording has stopped. Check that each answer belongs to the right question. Increase the text size and repeat to see whether the controls crowd out the prompt.">让家长连换三题，选中一题照读，中途安静几秒，再停止。对照独立录音页，记录回看题目和误判停止的次数，并核对回答有没有挂错题。放大字号后重试，确认题面没有被操作区挤掉。</p>
-        <p class="source"><span data-en="Posted on Xiaohongshu by">外部参考　小红书原帖发布者</span> <span lang="zh-CN">Z设计师</span><br>
-          <a href="https://www.xiaohongshu.com/explore/6b248d3f000000001003fd5b" rel="noreferrer" data-en="How small animations can make an interaction feel refined ↗">《好惊艳，交互动效还能这么做，透着高级感》↗</a><br>
-          <span data-en="Dad&amp;Bean is the name shown in the clip. The original designer and release status are unverified. We created the questions, illustrations and simulation for this site. If the link fails, search Xiaohongshu by creator and title.">Dad&amp;Bean 为原片所示名称，设计原作者及上线情况未核实。题面、插画与模拟流程为本站独立创作。若原帖无法直达，可在小红书按发布者和标题查找。</span></p>
-      </div>
-    </article>
-  </main>
+  <main id="content" tabindex="-1"></main>
 </body>
 </html>
