@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Design Zen 交互设计手记。动手试试长对话里的刻度导航，或带着一道问题进入模拟录音。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Design Zen · 交互设计手记</title>
+  <link rel="icon" href="seal.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="zen.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳至案例</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="motion" viewBox="0 0 24 24"><path d="M2 8c4-10 10 10 17 0M2 13c4-10 10 10 20-1M4 18c4-9 10 9 17-1"/></symbol>
+    <symbol id="loupe" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="cycle" viewBox="0 0 24 24"><path d="M3.5 10a8.6 8.6 0 0 1 15-4l2 3m0-6v6H15m5.5 5a8.6 8.6 0 0 1-15 4l-2-3m0 6v-6H9"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 7Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 2v13"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <h1 lang="en">Design Zen</h1><img src="seal.svg" alt="" width="34" height="34">
+      <p>交互设计手记</p>
+    </div>
+    <img class="hills" src="landscape.svg" alt="">
+    <div class="tools">
+      <button id="index" aria-expanded="false" aria-controls="contents"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>目录</button>
+      <nav id="contents" aria-label="手记目录" hidden>
+        <a href="#scrollbar">一　滚动条的六个细节</a>
+        <a href="#dad-bean">二　提问卡到录音</a>
+      </nav>
+      <button id="animation" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#motion"/></svg>动效<span>开</span></button>
+    </div>
+  </header>
+  <main id="content" tabindex="-1">
+    <a href="#" class="back"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>返回手记</a>
+    <article data-slug="scrollbar">
+      <div class="intro">
+        <p class="category"><span>其一</span>对话导航</p>
+        <h2 tabindex="-1">滚动条的六个细节</h2>
+        <p class="lead">在一段很长的对话里，记得一个词，或只记得是第三次提问，怎样找回那一段？</p>
+        <a class="read" href="#scrollbar" aria-label="阅读手记，滚动条的六个细节">阅读手记<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <section class="demo reading" aria-label="对话定位演示">
+        <div class="paper">
+          <div class="searchbar">
+            <span class="paper-title">山行问答</span>
+            <label><svg class="icon" aria-hidden="true"><use href="#loupe"/></svg><input id="search" type="search" aria-label="搜索对话" placeholder="试搜「雨」" maxlength="60" autocomplete="off" spellcheck="false"></label>
+            <span class="count" role="status"></span>
+            <button class="prev" aria-label="上一轮" title="上一轮"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+            <button class="next" aria-label="下一轮" title="下一轮"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+          </div>
+          <div class="scroll" role="region" aria-label="山行问答，可滚动阅读" tabindex="0"></div>
+        </div>
+        <div id="ruler" role="group" aria-label="点刻度定位"></div>
+        <span class="hint">滚动阅读　·　点刻度跳转</span>
+      </section>
+      <div class="notes">
+        <h3>把滚动条当作目录</h3>
+        <p>滑块告诉人读到了哪里，却很少告诉人下一次该停在哪里。试着在上面搜「雨」。命中的轮次会留在右侧，清空后，六个刻度又各自对应一次提问。</p>
+        <p>这里把刻度和原生滚动条分开，手指可以放心滚动。每一轮只占一个刻度，即使同一段里有好几个「雨」，也只停一次。代价是刻度的间距不再表示文章长度。</p>
+        <h3>六处取舍</h3>
+        <ol>
+          <li><strong>显隐</strong>　窄侧栏里，允许时靠近才加宽滑块。留足抓取空间，并尊重系统常显偏好。</li>
+          <li><strong>长度</strong>　短菜单只多一行时，先保留原生比例。限制长度会让人高估还剩多少内容。</li>
+          <li><strong>吸底</strong>　宽表格还没读到底也要能横移。让横条贴在视口底部，最后一行留出空位。</li>
+          <li><strong>搜索标记</strong>　搜词后标出命中分布。结果挤在一起时，给出按顺序逐个查看的入口。</li>
+          <li><strong>提问刻度</strong>　用问题本身定位。回答继续变长，刻度仍指向原来那次提问。</li>
+          <li><strong>位置气泡</strong>　拖动跨天的历史列表时，在旁边显示当前日期。分组不稳定时就省去它。</li>
+        </ol>
+        <h3>什么时候值得加刻度？</h3>
+        <p>短对话保留原生查找就够了。拿一段长短不一、反复出现同一个词的对话，分别让人按关键词和顺序找回原句。与普通滚动比较定位时间、跳错次数，再用键盘和触屏各试一次。</p>
+        <p class="source">外部参考　小红书原帖作者 枯白啃设计<br><a href="https://www.xiaohongshu.com/explore/6b22c7870000000029011468" rel="noreferrer">《滚动条又占地方又不好用？6 个喂饭技巧》↗</a><br>依据原帖文字整理。山行问答是本站自拟的交互示例，演示其中的搜索与提问刻度。若原帖无法直达，可在小红书按作者和标题查找。</p>
+      </div>
+    </article>
+    <article data-slug="dad-bean">
+      <div class="intro">
+        <p class="category"><span>其二</span>状态过渡</p>
+        <h2 tabindex="-1">从提问卡到录音</h2>
+        <p class="lead">Dad&amp;Bean 里的亲子问答。按下录音键，问题还留在眼前，家长可以边看边问。</p>
+        <a class="read" href="#dad-bean" aria-label="阅读手记，从提问卡到录音">阅读手记<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <section class="demo pond" aria-label="亲子提问卡模拟演示">
+        <div class="question">
+          <span id="number">亲子一问　/　01</span>
+          <p id="prompt" aria-live="polite"></p>
+          <div class="actions">
+            <button id="start" aria-describedby="disclaimer"><span class="dot"></span><span>开始录音</span></button>
+            <button id="change"><svg class="icon" aria-hidden="true"><use href="#cycle"/></svg><span>换一题</span></button>
+          </div>
+          <div class="feedback"><span role="status" id="status"></span><time hidden>00:00</time></div>
+        </div>
+        <span class="hint" id="disclaimer">模拟演示　·　不调用麦克风</span>
+      </section>
+      <div class="notes">
+        <h3>让眼睛停在原来的地方</h3>
+        <p>家长刚选好问题，孩子已经准备开口。此时切去独立录音页，家长可能还得退回去看一眼题目。把题面留在原位，只替换下面的操作，就能接着读完。</p>
+        <p>换题时，题号和文字一起变。开始后锁住题目，把同一个按键换成停止。即使说话停了一会儿，状态文字和计时也能告诉人录音还在继续。这里仅模拟状态，不采集或保存音频。</p>
+        <h3>需要保留多少上下文？</h3>
+        <p>一句话能读完的提问适合留在卡片上。长访谈更需要随时可看的提纲，自由录音则可以省去题卡。真正接入麦克风时，先显示准备状态，等采集成功才开始计时。中断要明确提示，丢弃前要确认。</p>
+        <h3>怎样验证？</h3>
+        <p>让家长连换三题，选中一题照读，中途安静几秒，再停止。对照独立录音页，记录回看题目和误判停止的次数，并核对回答有没有挂错题。放大字号后重试，确认题面没有被操作区挤掉。</p>
+        <p class="source">外部参考　小红书原帖发布者 Z设计师<br><a href="https://www.xiaohongshu.com/explore/6b248d3f000000001003fd5b" rel="noreferrer">《好惊艳，交互动效还能这么做，透着高级感》↗</a><br>Dad&amp;Bean 为原片所示名称，设计原作者及上线情况未核实。题面、插画与模拟流程为本站独立创作。若原帖无法直达，可在小红书按发布者和标题查找。</p>
+      </div>
+    </article>
+    <a href="#" class="back"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>返回手记</a>
+  </main>
+  <footer><span lang="en">Design Zen</span><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>
